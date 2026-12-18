@@ -67,3 +67,38 @@ def test_upload_button_opens_dataset_workspace():
     next(button for button in app.button if button.label == "Upload Dataset").click().run()
     assert not app.exception
     assert any(title.value == "Dataset & Preprocessing" for title in app.title)
+
+
+def test_feature_guide_navigation_redirects_to_dataset_setup_when_empty():
+    app = AppTest.from_file(Path(__file__).resolve().parents[1]/"app.py", default_timeout=60).run()
+    next(button for button in app.button if button.label == "Explore All Features").click().run()
+    assert not app.exception
+    assert any(title.value == "Explore all features" for title in app.title)
+    next(button for button in app.button if button.label == "Open Sales and Revenue").click().run()
+    assert not app.exception
+    assert any(title.value == "Dataset & Preprocessing" for title in app.title)
+    assert any("This workspace needs a dataset" in element.value for element in app.info)
+
+
+def test_saleiq_monogram_footer_and_favicon_are_consistent():
+    project = Path(__file__).resolve().parents[1]
+    app = AppTest.from_file(project / "app.py", default_timeout=60).run()
+    assert not app.exception
+    rendered = "\n".join(element.value for element in app.markdown)
+    assert "SIQ" in rendered
+    assert "SaleIQ — Sales Analytics" in rendered
+    assert "SaleQ" not in rendered
+    assert (project / "assets/images/saleiq-mark.png").is_file()
+
+
+def test_all_empty_state_workspace_routes_render():
+    from saleq.ui.business_page import PAGES as BUSINESS_PAGES
+    from saleq.ui.reports_page import PAGES as REPORT_PAGES
+
+    project = Path(__file__).resolve().parents[1]
+    app = AppTest.from_file(project / "app.py", default_timeout=60).run()
+    pages = ("Overview", "Feature Guide", "Dataset & Preprocessing", "Exploratory Analysis", "Data Explorer", *BUSINESS_PAGES, *REPORT_PAGES)
+    for page in pages:
+        app.session_state["saleq_nav"] = page
+        app.run()
+        assert not app.exception, f"Workspace failed to render: {page}"

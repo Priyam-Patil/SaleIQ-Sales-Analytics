@@ -23,6 +23,7 @@ SaleIQ turns your own CSV or Excel sales data into a prepared, filterable analyt
 - Temporal trends, transparent anomaly rules and lightweight forecast validation.
 - Evidence-based insights and configurable aggregate CSV, Excel and PDF reports.
 - Coordinated Light/Dark styling and responsive workspace components.
+- SIQ monogram identity, feature directory with direct workspace access, and a five-step Upload → Prepare → Analyze → Discover → Export introduction.
 
 The optional [UCI Online Retail sample](data/sample/README.md) is licensed under CC BY 4.0. It loads only when selected. The original workbook and an exactly verified Parquet representation are included.
 
@@ -67,11 +68,11 @@ python -m streamlit run app.py
 .\.venv\Scripts\python.exe -m compileall -q app.py src tests scripts
 ~~~
 
-Phase 8 passed 75 tests, including full 541,909-row sample equivalence and performance checks. The dependency advisory scan checked 121 third-party distributions without known advisories at scan time. Phase 9 passed 76 tests on clean Linux Python 3.14 (two legacy XLS warnings), plus 19 affected local checks. Current results and acceptance gaps are recorded in [deployment notes](docs/DEPLOYMENT.md).
+The latest local suite passed **79 tests** (two existing XLS engine deprecation warnings), including workspace route and SaleIQ identity checks. The clean Linux Python 3.14 suite passed 76 tests before the latest UI refresh; the pushed workflow should verify the current commit. The dependency advisory scan checked 121 third-party distributions without known advisories at scan time. Current production verification notes are in [deployment documentation](docs/DEPLOYMENT.md).
 
 ## Deployment
 
-Streamlit Community Cloud uses `requirements.txt` and `app.py`. The reported production URL is [saleiq.streamlit.app](https://saleiq.streamlit.app/). During the production acceptance check on 2026-12-18 UTC, the URL returned HTTP 404 and redirected to Streamlit's `errors/not_found`; the deployment is not yet verified as accessible. See [deployment notes](docs/DEPLOYMENT.md) for the result and pending checks.
+Streamlit Community Cloud uses `requirements.txt` and `app.py`. The reported production URL is [saleiq.streamlit.app](https://saleiq.streamlit.app/). The root and Streamlit health route returned HTTP 200 to direct requests, but this environment could not establish an interactive browser session or confirm the running commit. See [deployment notes](docs/DEPLOYMENT.md) for the verification limits and remaining checks.
 
 Private uploads, environment files, credentials, generated reports, caches and audit tooling are excluded from Git. Deployment needs GitHub and Streamlit account access.
 
@@ -85,6 +86,8 @@ Private uploads, environment files, credentials, generated reports, caches and a
 - assets/css — design tokens and components
 - data/sample — licensed sample and provenance
 - tests — numerical, file-format, UI, privacy and performance checks
+
+The landing page and Feature Guide do not show preset sales statistics. Analytics begin only after a dataset is prepared, and unavailable capabilities are explained from the confirmed schema.
 
 ## Learning outcomes
 

@@ -2,9 +2,9 @@
 
 ## Current state
 
-The repository is [SaleIQ-Sales-Analytics](https://github.com/Priyam-Patil/SaleIQ-Sales-Analytics) and local `origin` points to its `.git` URL. The current local and GitHub `main` head is `ed210fc68f04a1cdced26b917ec096b9782204cd`.
+The repository is [SaleIQ-Sales-Analytics](https://github.com/Priyam-Patil/SaleIQ-Sales-Analytics) and local `origin` points to its `.git` URL. The refreshed interface is published on `main`; check the repository history for its commit SHA. Streamlit Cloud should rebuild from the push, but the running production revision must be verified separately.
 
-The user reports deployment at [https://saleiq.streamlit.app/](https://saleiq.streamlit.app/). On 2026-12-18 UTC, a live HTTP request to `/` returned **404** and redirected to `https://share.streamlit.io/errors/not_found`; `/_stcore/health` also returned **404**. The browser displayed Streamlit's “You do not have access to this app or it does not exist” page. The live deployment therefore cannot currently be verified, and its running commit is unknown.
+The user reports that the landing page is deployed at [https://saleiq.streamlit.app/](https://saleiq.streamlit.app/). On 2026-12-18 UTC, direct HTTP requests to `/` and `/_stcore/health` returned **200**, but both responses contained the generic Streamlit Community Cloud HTML shell. The available browser provider was unavailable, so no interactive app session could be inspected. The live app rendering, its running commit, and user workflows therefore remain unverified by this environment.
 
 ## Configuration
 
@@ -14,9 +14,13 @@ The intended Community Cloud configuration is this repository, branch `main`, en
 
 Only the licensed public UCI source is cached once per process. Each caller receives a distinct Copy-on-Write dataframe under pinned pandas 3. Uploaded data, mappings, filters, preparation results and reports never enter this shared cache. A regression checks cell mutation cannot alter another sample session. Sample loading is still explicitly initiated by the user.
 
+## UI refresh verification
+
+The landing page now presents upload and optional sample actions, supported formats and size, the five-step workflow, privacy guidance, and a navigable feature directory. Sidebar branding uses the SIQ monogram, browser metadata uses the SaleIQ title and PNG mark, and reports/exports use SaleIQ filenames. AppTest verifies empty-state navigation to every workspace and the feature-directory dataset gate. CSS provides responsive one-column mobile cards, selected-page navigation styling, visible focus states, reduced-motion handling, and targeted toolbar action selectors. Browser confirmation of toolbar controls, themes, or breakpoints remains unavailable here.
+
 ## Acceptance
 
-Production acceptance is blocked until the supplied URL serves the app. Once it does, verify the deployed commit, custom CSV/XLSX/XLS uploads, optional sample, preprocessing, each analytical workspace, filters, insights, CSV/Excel/PDF downloads, dataset replacement, error handling, independent sessions, memory behavior, and Light/Dark layouts at desktop/mobile widths. None of these production checks are claimed as passed. Streamlit Cloud memory/concurrency behavior has not been measured in production.
+Production acceptance still requires browser verification. Check the deployed commit, custom CSV/XLSX/XLS uploads, optional sample, preprocessing, each analytical workspace, filters, insights, CSV/Excel/PDF downloads, dataset replacement, error handling, independent sessions, memory behavior, toolbar/footer, and Light/Dark layouts at desktop/mobile widths. These browser checks are not claimed as passed. Streamlit Cloud memory/concurrency behavior has not been measured in production.
 
 ## Phase 9 verified preparation
 
@@ -24,6 +28,6 @@ Production acceptance is blocked until the supplied URL serves the app. Once it 
 
 The revised benchmark measured 11.88 seconds for a single full-sample pipeline and 16.48 seconds for two concurrent independent pipelines. Peaks were 564.2 MiB and 910.9 MiB respectively. This improves the previous two-session peak of 1,035.4 MiB, but does not establish target-host capacity.
 
-Earlier local browser access was unavailable. In this acceptance attempt the supplied URL resolved to Streamlit's not-found response rather than the SaleIQ app. The GitHub latest commit is confirmed as `ed210fc`; without a reachable app endpoint it is not possible to compare the running production version with GitHub.
+The latest local full suite passed 79 tests (two existing XLS engine warnings); compileall and `pip check` passed. Streamlit printed a local server startup URL, but the local health request timed out in this environment. Interactive browser access is unavailable; the public root and health route returned 200 with generic Cloud HTML, which is not enough to confirm an app WebSocket session. The deployed commit and in-app workflows remain unknown until browser verification is available.
 
 The core application was first published at commit 9ccf709; subsequent repository and deployment documentation updates are on main. GitHub's email-privacy rejection was resolved by using the verified account noreply author identity. The source and licensed sample are published; ignored private inputs and audit artifacts are excluded.

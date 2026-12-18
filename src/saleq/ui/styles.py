@@ -16,7 +16,7 @@ def inject_styles() -> None:
 def brand_html(*, compact: bool = False) -> str:
     subtitle = "" if compact else '<div class="sq-brand-sub">Sales Analytics</div>'
     return (
-        '<div class="sq-brand-row"><span class="sq-mark">SQ</span>'
+        '<div class="sq-brand-row"><span class="sq-mark" aria-label="SaleIQ monogram">SIQ</span>'
         f'<div><div class="sq-brand-name">SaleIQ</div>{subtitle}</div></div>'
     )
 

@@ -24,7 +24,7 @@ def prepared_context():
 
 def plot(fig, key):
     st.plotly_chart(fig, width="stretch", theme="streamlit", key=key,
-                    config={"displaylogo":False, "toImageButtonOptions":{"format":"png","filename":"saleq-exploration"}})
+                    config={"displaylogo":False, "toImageButtonOptions":{"format":"png","filename":"saleiq-exploration"}})
 
 
 def guidance():
@@ -197,4 +197,4 @@ def render_data_explorer():
     st.dataframe(filtered.iloc[(page-1)*100:page*100][columns], width="stretch", hide_index=True)
     st.caption("Only the selected page is sent to the preview. CSV export is generated on request, with spreadsheet formula escaping.")
     if st.button("Prepare filtered CSV"):
-        st.download_button("Download filtered CSV", safe_csv(filtered[columns]), "saleq_filtered.csv", "text/csv")
+        st.download_button("Download filtered CSV", safe_csv(filtered[columns]), "saleiq_filtered.csv", "text/csv")

@@ -167,8 +167,8 @@ def render_reports():
     if stored and stored[0] == signature:
         left, middle, right = st.columns(3)
         with left:
-            st.download_button("Download CSV", stored[1], "saleq-report.csv", "text/csv", on_click="ignore", width="stretch")
+            st.download_button("Download CSV", stored[1], "saleiq-report.csv", "text/csv", on_click="ignore", width="stretch")
         with middle:
-            st.download_button("Download Excel", stored[2], "saleq-report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore", width="stretch")
+            st.download_button("Download Excel", stored[2], "saleiq-report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore", width="stretch")
         with right:
-            st.download_button("Download PDF", stored[3], "saleq-report.pdf", "application/pdf", on_click="ignore", width="stretch")
+            st.download_button("Download PDF", stored[3], "saleiq-report.pdf", "application/pdf", on_click="ignore", width="stretch")
