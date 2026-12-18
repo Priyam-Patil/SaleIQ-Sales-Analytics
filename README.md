@@ -67,7 +67,7 @@ python -m streamlit run app.py
 .\.venv\Scripts\python.exe -m compileall -q app.py src tests scripts
 ~~~
 
-Phase 8 passed 75 tests, including full 541,909-row sample equivalence and performance checks. The dependency advisory scan checked 121 third-party distributions without known advisories at scan time. Current Phase 9 results and acceptance gaps are recorded in [deployment notes](docs/DEPLOYMENT.md).
+Phase 8 passed 75 tests, including full 541,909-row sample equivalence and performance checks. The dependency advisory scan checked 121 third-party distributions without known advisories at scan time. Phase 9 passed 76 tests on clean Linux Python 3.14 (two legacy XLS warnings), plus 19 affected local checks. Current results and acceptance gaps are recorded in [deployment notes](docs/DEPLOYMENT.md).
 
 ## Deployment
 
@@ -92,4 +92,4 @@ This project demonstrates schema-adaptive analysis, transparent financial defini
 
 ## Limits
 
-Large independent sessions can consume substantial memory. Free-tier concurrency, clean Linux execution, browser visual acceptance and production behavior require verification on the deployment host. See [release evidence](docs/RELEASE.md) for measured results and outstanding checks.
+Large independent sessions can consume substantial memory. Free-tier concurrency, browser visual acceptance and production behavior require verification on the deployment host. Clean Linux Python 3.14 CI passed. See [release evidence](docs/RELEASE.md) for measured results and outstanding checks.
