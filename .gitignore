@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+.audit-tools/
+docs/release-artifacts/
+*.egg-info/
+docs/dependency-audit.json
+.linux-wheels/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Environment files, credentials, and private keys
+.env
+.env.*
+!.env.example
+.secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data and generated reports
+data/uploads/
+data/processed/
+data/private/
+data/**/*.csv
+data/**/*.xls
+data/**/*.xlsx
+data/**/*.xlsm
+!data/sample/UCI_Online_Retail.xlsx
+reports/generated/
+logs/
+
+# Temporary, log, backup, and editor swap files
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Bundled public snapshot only
+data/**/*.parquet
+!data/sample/UCI_Online_Retail.parquet

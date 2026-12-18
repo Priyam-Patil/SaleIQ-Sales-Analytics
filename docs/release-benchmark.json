@@ -1,0 +1,80 @@
+{
+  "single_session": {
+    "seconds": 11.879,
+    "peak_rss_mib": 564.2,
+    "runs": [
+      {
+        "rows": 541909,
+        "load_seconds": 2.105,
+        "prepare_seconds": 6.18,
+        "insights_and_tables_seconds": 2.817,
+        "insight_count": 11,
+        "exports": {
+          "CSV": {
+            "seconds": 0.01,
+            "bytes": 25450
+          },
+          "Excel": {
+            "seconds": 0.159,
+            "bytes": 14130
+          },
+          "PDF": {
+            "seconds": 0.202,
+            "bytes": 17137
+          }
+        },
+        "net_sales": 10644560.424000002
+      }
+    ]
+  },
+  "two_concurrent_sessions": {
+    "seconds": 16.475,
+    "peak_rss_mib": 910.9,
+    "runs": [
+      {
+        "rows": 541909,
+        "load_seconds": 0.0,
+        "prepare_seconds": 11.265,
+        "insights_and_tables_seconds": 4.356,
+        "insight_count": 11,
+        "exports": {
+          "CSV": {
+            "seconds": 0.014,
+            "bytes": 25450
+          },
+          "Excel": {
+            "seconds": 0.149,
+            "bytes": 14129
+          },
+          "PDF": {
+            "seconds": 0.235,
+            "bytes": 17137
+          }
+        },
+        "net_sales": 10644560.424000002
+      },
+      {
+        "rows": 541909,
+        "load_seconds": 0.0,
+        "prepare_seconds": 11.066,
+        "insights_and_tables_seconds": 4.045,
+        "insight_count": 11,
+        "exports": {
+          "CSV": {
+            "seconds": 0.012,
+            "bytes": 25450
+          },
+          "Excel": {
+            "seconds": 0.144,
+            "bytes": 14129
+          },
+          "PDF": {
+            "seconds": 0.265,
+            "bytes": 17137
+          }
+        },
+        "net_sales": 10644560.424000002
+      }
+    ]
+  }
+}

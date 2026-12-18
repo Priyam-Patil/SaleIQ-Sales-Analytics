@@ -1,0 +1,24 @@
+{
+  "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "source_bytes": 23715344,
+  "snapshot_sha256": "ba4e2b6c2e133c142d3f7ea9cf7493bbe581048ab906fb67e88c5e4b2fa78f77",
+  "rows": 541909,
+  "columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country"
+  ],
+  "object_columns": [
+    "Description",
+    "Country"
+  ],
+  "object_dtypes": {
+    "Description": "object",
+    "Country": "str"
+  }
+}

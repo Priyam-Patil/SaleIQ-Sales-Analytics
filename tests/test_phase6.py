@@ -1,0 +1,69 @@
+"""Phase 6 dashboard and Phase 5B safeguards."""
+from pathlib import Path
+import pandas as pd
+import pytest
+from streamlit.testing.v1 import AppTest
+from saleq.analytics.business import compare
+from saleq.analytics.capabilities import assess_prepared_capabilities
+from saleq.data.ingestion import LoadedDataset
+from saleq.data.preprocessing import PreprocessingSettings, run_preprocessing
+from saleq.data.session import DATASET_KEY, MAPPING_KEY, PREPROCESSING_KEY
+
+
+def fixture_data():
+    frame = pd.DataFrame({"id":["1","2","3","4"],"date":pd.to_datetime(["2024-01-01","2024-01-31","2024-02-01","2024-02-29"]),
+                          "amount":[10.,10.,20.,20.], "buyer":["private-a","private-a","private-b",None],
+                          "product":["A","A","B","B"], "currency":["USD"]*4})
+    mapping = {"order_id":"id","order_date":"date","revenue":"amount","customer_id":"buyer","product_name":"product","currency":"currency"}
+    result = run_preprocessing(frame,mapping,PreprocessingSettings(confirm_financial_semantics=True))
+    return frame,mapping,result
+
+
+def test_growth_requires_confirmed_complete_periods():
+    frame,mapping,result=fixture_data()
+    from saleq.analytics.business import ledger
+    history=ledger(result,mapping)
+    args=(history,("2024-02-01","2024-02-29"),"Month")
+    assert pd.isna(compare(*args)[2].loc["net_sales","change_pct"])
+    assert compare(*args,coverage_confirmed=True)[2].loc["net_sales","change_pct"]==pytest.approx(100)
+    assert pd.isna(compare(history,("2024-02-01","2024-02-10"),"Month",coverage_confirmed=True)[2].loc["net_sales","change_pct"])
+
+
+def test_prepared_capabilities_respect_currency_and_coverage():
+    frame,mapping,result=fixture_data()
+    assert {x.key:x.status.value for x in assess_prepared_capabilities(result,mapping)}["revenue"]=="Available"
+    frame.loc[1,"currency"]="EUR"
+    result=run_preprocessing(frame,mapping,PreprocessingSettings(confirm_financial_semantics=True))
+    assert {x.key:x.status.value for x in assess_prepared_capabilities(result,mapping)}["revenue"]!="Available"
+    frame.loc[1,"currency"]="USD"
+    frame.loc[1,"amount"]=None
+    result=run_preprocessing(frame,mapping,PreprocessingSettings(confirm_financial_semantics=True))
+    assert {x.key:x.status.value for x in assess_prepared_capabilities(result,mapping)}["revenue"]!="Available"
+
+
+def test_landing_actions_and_dashboard_filter_privacy():
+    frame,mapping,result=fixture_data()
+    app=AppTest.from_file(Path(__file__).resolve().parents[1]/"app.py",default_timeout=60).run()
+    assert not app.exception
+    assert {x.label for x in app.button} >= {"Upload Dataset","Explore Sample Dataset"}
+    with pytest.raises(KeyError):
+        _ = app.session_state[DATASET_KEY]
+    app.session_state[DATASET_KEY]=LoadedDataset(frame,"test.csv",100,"abc","upload")
+    app.session_state[MAPPING_KEY]=mapping
+    app.session_state[PREPROCESSING_KEY]=result
+    app.run()
+    assert not app.exception
+    assert any(x.label=="Net sales" and x.value=="60.00" for x in app.metric)
+    customer_filter=next(x for x in app.multiselect if x.label=="Customer id")
+    assert all("private-" not in x for x in customer_filter.options)
+    customer_filter.set_value([customer_filter.options[0]]).run()
+    assert not app.exception
+    assert any(x.label=="Net sales" and x.value in {"20.00","40.00"} for x in app.metric)
+    assert "private-" not in " ".join(x.value for x in app.caption)
+
+
+def test_upload_button_opens_dataset_workspace():
+    app = AppTest.from_file(Path(__file__).resolve().parents[1]/"app.py", default_timeout=60).run()
+    next(button for button in app.button if button.label == "Upload Dataset").click().run()
+    assert not app.exception
+    assert any(title.value == "Dataset & Preprocessing" for title in app.title)

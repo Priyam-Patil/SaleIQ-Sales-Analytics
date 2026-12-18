@@ -1,0 +1,66 @@
+{
+  "load": {
+    "seconds": 4.446,
+    "rss_mib": 323.6
+  },
+  "prepare": {
+    "seconds": 24.082,
+    "rss_mib": 406.6
+  },
+  "ledger": {
+    "seconds": 0.56,
+    "rss_mib": 425.9
+  },
+  "sales": {
+    "seconds": 4.572,
+    "rss_mib": 487.4
+  },
+  "products": {
+    "seconds": 1.147,
+    "rss_mib": 485.9
+  },
+  "ABC": {
+    "seconds": 0.03,
+    "rss_mib": 431.7
+  },
+  "regions": {
+    "seconds": 0.77,
+    "rss_mib": 477.7
+  },
+  "comparison": {
+    "seconds": 0.523,
+    "rss_mib": 448.6
+  },
+  "RFM": {
+    "seconds": 0.713,
+    "rss_mib": 495.5
+  },
+  "cohorts": {
+    "seconds": 1.122,
+    "rss_mib": 539.3
+  },
+  "trends": {
+    "seconds": 0.174,
+    "rss_mib": 479.1
+  },
+  "anomalies": {
+    "seconds": 0.023,
+    "rss_mib": 470.9
+  },
+  "forecast": {
+    "seconds": 0.024,
+    "rss_mib": 470.9
+  },
+  "reconciled": {
+    "records": 541909.0,
+    "orders": 25900.0,
+    "purchasing_orders": 20726.0,
+    "gross_sales": 10666684.544,
+    "net_sales": 10644560.424000002,
+    "units_sold": 5660979.0,
+    "units_returned": 206959.0,
+    "customers": 4372.0,
+    "cancelled_records": 9288.0,
+    "return_records": 1338.0
+  }
+}

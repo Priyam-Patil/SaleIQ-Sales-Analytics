@@ -1,0 +1,5 @@
+# Local development and notebook tools; install after requirements.txt.
+-r requirements.txt
+pytest==9.2.0
+jupyter==1.1.1
+xlwt==1.3.0  # Test-only generator for synthetic BIFF/XLS ingestion fixtures.
