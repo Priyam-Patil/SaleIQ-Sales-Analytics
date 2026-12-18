@@ -1,6 +1,6 @@
 # Release verification and deployment notes
 
-The Windows runtime is Python 3.14.11. Local dependency integrity passes. The advisory audit in dependency-audit.json found no known third-party vulnerabilities; the editable SaleQ package is excluded from advisory lookup. This is an advisory snapshot, not a proof of absence of security defects.
+The Windows runtime is Python 3.14.11. Local dependency integrity passes. The advisory audit in dependency-audit.json found no known third-party vulnerabilities; the editable SaleIQ package is excluded from advisory lookup. This is an advisory snapshot, not a proof of absence of security defects.
 
 The full regression suite includes CSV/XLSX/XLS ingestion, invalid inputs, schema and capability gates, missingness, cleaning, immutable source checks, dataset/session switching, numerical business fixtures, forecast validation, report export and formula escaping, AppTest navigation, and full original-workbook/snapshot equivalence.
 

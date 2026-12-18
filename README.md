@@ -11,7 +11,7 @@ Developed as part of my Data Analyst Internship at Codec Technologies.
 
 SaleIQ turns your own CSV or Excel sales data into a prepared, filterable analytics workspace. It detects likely column mappings, explains data quality, and enables analyses supported by confirmed fields and business meaning.
 
-[GitHub repository](https://github.com/Priyam-Patil/Sales-Data-Analysis) · [Methodology](docs/PREPROCESSING.md) · [Deployment status](docs/DEPLOYMENT.md)
+[GitHub repository](https://github.com/Priyam-Patil/SaleIQ-Sales-Analytics) · [Methodology](docs/PREPROCESSING.md) · [Deployment status](docs/DEPLOYMENT.md)
 
 ## Features
 

@@ -1,4 +1,4 @@
-"""SaleQ's Streamlit entry point."""
+"""SaleIQ's Streamlit entry point."""
 
 import streamlit as st
 

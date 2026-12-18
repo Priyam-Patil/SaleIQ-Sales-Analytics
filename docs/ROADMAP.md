@@ -1,4 +1,4 @@
-# SaleQ implementation roadmap
+# SaleIQ implementation roadmap
 
 ## Phase 1 — Planning and project foundation (complete)
 
@@ -70,8 +70,8 @@
 
 - Build the workspace around Overview; Dataset & Preprocessing; Sales & Revenue; Products & Categories; Customers; Regions; Trends & Profitability; and Insights & Reports.
 - Hide or disable unsupported analysis with a plain explanation of the missing fields.
-- Develop the SaleQ visual identity, landing page, responsive layouts, light/dark themes, accessible color and keyboard behavior, coordinated CSS, adaptive Plotly charts, and opacity-only transitions.
-- Keep the footer unobtrusive: “SaleQ — Sales Analytics.”
+- Develop the SaleIQ visual identity, landing page, responsive layouts, light/dark themes, accessible color and keyboard behavior, coordinated CSS, adaptive Plotly charts, and opacity-only transitions.
+- Keep the footer unobtrusive: “SaleIQ — Sales Analytics.”
 
 ## Original Phase 12 — Exports and reports (aggregate reports implemented in current Phase 7)
 

@@ -2,13 +2,13 @@
 
 ## Operating model
 
-SaleQ retains the uploaded LoadedDataset.frame as the session's immutable source. Every run of run_preprocessing starts from that source with a shallow Copy-on-Write frame; selected source changes are applied only to the prepared session copy. Re-running settings never runs on the prior prepared result. Reset clears the prepared frame, audit, filters, and derived capability state.
+SaleIQ retains the uploaded LoadedDataset.frame as the session's immutable source. Every run of run_preprocessing starts from that source with a shallow Copy-on-Write frame; selected source changes are applied only to the prepared session copy. Re-running settings never runs on the prior prepared result. Reset clears the prepared frame, audit, filters, and derived capability state.
 
 No changes happen until the user submits **Apply accepted actions and prepare fields**. Suggestions include issue counts, affected records/cells, why the issue matters, a recommended action, and its possible impact. Accepted and rejected decisions are stored in the audit. Controls default to retaining rows and source values.
 
 ## Cleaning rules and safeguards
 
-- **Missing values:** retain by default. Users may drop rows for a selected column or enter an explicit text fill for eligible descriptive fields. SaleQ refuses fills for identifiers, dates, and financial fields. Rows missing CustomerID remain available for product, regional, and other non-customer work.
+- **Missing values:** retain by default. Users may drop rows for a selected column or enter an explicit text fill for eligible descriptive fields. SaleIQ refuses fills for identifiers, dates, and financial fields. Rows missing CustomerID remain available for product, regional, and other non-customer work.
 - **Duplicates:** only exact row duplicates across all source columns qualify. Removal is opt-in and keeps the first row. Repeated order IDs do not count as duplicates.
 - **Text:** selected descriptive fields can have whitespace collapsed and trimmed; selected categories can be casefolded. Identifier columns cannot be normalized.
 - **Numeric values:** mapped quantities, prices, revenue, discounts, costs, and profit are parsed into sq_* columns. Currency symbols/grouping formats are handled, European decimal separators are supported for conventional two-digit decimals, malformed values remain null in the derived field, and source values stay unchanged.
@@ -25,7 +25,7 @@ When the user maps InvoiceNo and explicitly chooses return semantics:
 3. Remaining rows, including zero-priced transactions, are classified Completed.
 4. Cancelled rows do not also count as returns. CustomerID nulls remain in the prepared dataset.
 
-The sample description identifies C-prefixed invoice identifiers as cancellations. SaleQ does not independently declare every negative quantity a return; this behavior requires the explicit user setting. Negative profits do not affect status.
+The sample description identifies C-prefixed invoice identifiers as cancellations. SaleIQ does not independently declare every negative quantity a return; this behavior requires the explicit user setting. Negative profits do not affect status.
 
 ## Prepared fields and formulas
 
@@ -41,12 +41,12 @@ Financial preparation is withheld unless the user confirms line-level semantics 
 - sq_return_value is the absolute row amount for rows explicitly classified as returns/refunds.
 - sq_cancelled_value records cancellation-coded row amounts separately.
 - sq_net_sales = gross sales − return value − confirmed discount amount for gross-before-discount inputs.
-- For revenue confirmed as already net of discounts, sq_net_sales uses the mapped revenue and SaleQ does not reconstruct gross sales or subtract discounts again.
+- For revenue confirmed as already net of discounts, sq_net_sales uses the mapped revenue and SaleIQ does not reconstruct gross sales or subtract discounts again.
 - Discount percentage scales must be explicitly selected (0–1 or 0–100); out-of-range rates remain null.
 - sq_profit and sq_cost are copies of explicitly mapped fields. sq_profit_margin = profit ÷ positive net sales for completed rows; a missing cost is never inferred.
 - sq_units_sold and sq_units_returned use confirmed transaction status and mapped quantity.
 
-Money fields remain row-level with their currency label. SaleQ does not create cross-currency totals or convert currencies in this phase. A dataset without a currency column is labeled currency-unknown. No order count is calculated; repeated line-level order IDs remain dimensions for later aggregation design.
+Money fields remain row-level with their currency label. SaleIQ does not create cross-currency totals or convert currencies in this phase. A dataset without a currency column is labeled currency-unknown. No order count is calculated; repeated line-level order IDs remain dimensions for later aggregation design.
 
 ## Quality comparison and audit
 

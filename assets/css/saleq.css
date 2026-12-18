@@ -170,7 +170,7 @@ button:hover { border-color: color-mix(in srgb, var(--sq-indigo) 55%, var(--sq-l
   [data-testid="stMetric"] { padding: .7rem; }
 }
 
-/* SaleQ home and dashboard */
+/* SaleIQ home and dashboard */
 .sq-landing {
   padding: clamp(2rem, 5vw, 4rem);
   border: 1px solid var(--sq-line);

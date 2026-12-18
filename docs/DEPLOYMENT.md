@@ -2,11 +2,11 @@
 
 ## Current state
 
-The repository is configured as https://github.com/Priyam-Patil/Sales-Data-Analysis.git. The initial commit is published on main. Streamlit Community Cloud currently presents a sign-in page, so no application has yet been deployed. saleiq.streamlit.app is the preferred name, not a verified live URL.
+The repository is configured as https://github.com/Priyam-Patil/SaleIQ-Sales-Analytics.git. The repository was renamed to SaleIQ-Sales-Analytics and the local origin now points to the renamed repository. The published main branch and CI history are preserved. Streamlit Community Cloud currently presents a sign-in page, so no application has yet been deployed. saleiq.streamlit.app is the preferred name, not a verified live URL.
 
 ## Configuration
 
-Use main, app.py, requirements.txt and Python 3.14 in the Community Cloud deployment dialog. The Linux GitHub workflow performs a clean installation, pip check, compilation and full tests. Its result must be checked after the initial push.
+Use main, app.py, requirements.txt and Python 3.14 in the Community Cloud deployment dialog. The Linux GitHub workflow performs a clean installation, pip check, compilation and full tests. The latest recorded clean Linux Python 3.14 CI run is linked below.
 
 ## Memory change
 
@@ -18,7 +18,7 @@ A live URL will be recorded only after deployment. Browser desktop/mobile Light/
 
 ## Phase 9 verified preparation
 
-19 affected local tests passed, including public sample mutation isolation. Compilation and pip check passed. Runtime dependency resolution for Linux x86_64 CPython 3.14 succeeded using binary wheels. Linux CI passed a clean Python 3.14 installation, pip check, compilation and all 76 tests (two legacy XLS engine warnings) in 55.73 seconds. Run: https://github.com/Priyam-Patil/Sales-Data-Analysis/actions/runs/50400418487
+19 affected local tests passed, including public sample mutation isolation. Compilation and pip check passed. Runtime dependency resolution for Linux x86_64 CPython 3.14 succeeded using binary wheels. Linux CI passed a clean Python 3.14 installation, pip check, compilation and all 76 tests (two legacy XLS engine warnings) in 55.73 seconds. Run: https://github.com/Priyam-Patil/SaleIQ-Sales-Analytics/actions/runs/50400418487
 
 The revised benchmark measured 11.88 seconds for a single full-sample pipeline and 16.48 seconds for two concurrent independent pipelines. Peaks were 564.2 MiB and 910.9 MiB respectively. This improves the previous two-session peak of 1,035.4 MiB, but does not establish target-host capacity.
 

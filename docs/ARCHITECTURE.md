@@ -1,4 +1,4 @@
-# SaleQ architecture
+# SaleIQ architecture
 
 ## Current runtime flow
 
@@ -26,7 +26,7 @@
 - `src/saleq/data/sample.py`: integrity-checked licensed Parquet snapshot loader.
 - `src/saleq/ui/`: workspace components and reusable styling integration.
 - `src/saleq/reports/`: reserved for later CSV, Excel, and PDF export services.
-- `assets/css/`: original SaleQ theme tokens and reusable visual components.
+- `assets/css/`: original SaleIQ theme tokens and reusable visual components.
 
 ## Dataset safety and preprocessing
 
@@ -40,7 +40,7 @@ Field mapping alone does not create business meaning. Revenue preparation requir
 
 Financial preparation requires explicit confirmation of line-level amount meaning. Discounts have a separately selected basis and scale; the pipeline does not subtract a discount twice. When the C-prefix convention is confirmed, matching invoice IDs are classified as cancellations before explicitly confirmed negative-quantity returns. Negative profits remain valid. Mixed currency amounts remain row-level with their label and are not combined.
 
-SaleQ must never infer missing business facts or use zero to represent an unavailable measure.
+SaleIQ must never infer missing business facts or use zero to represent an unavailable measure.
 
 ## Sample provenance
 

@@ -1,4 +1,4 @@
-# SaleQ environment and verification
+# SaleIQ environment and verification
 
 ## Local environment
 
@@ -23,7 +23,7 @@
 | pytest | 9.2.0 | Automated tests |
 | Jupyter | 1.1.1 | Notebook environment |
 | xlwt | 1.3.0 | Development-only generator for synthetic XLS fixtures |
-| SaleQ package | 0.1.0 | Editable local package |
+| SaleIQ package | 0.1.0 | Editable local package |
 
 The Phase 1B runtime pins were retained. xlwt is only in the development requirements and is not a runtime dependency. Windows Python 3.14.11 is the verified local runtime. Community Cloud production installation has not been tested.
 
