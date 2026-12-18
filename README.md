@@ -71,7 +71,7 @@ Phase 8 passed 75 tests, including full 541,909-row sample equivalence and perfo
 
 ## Deployment
 
-Streamlit Community Cloud uses requirements.txt and app.py. Select Python 3.14 in Advanced settings if offered. The preferred subdomain is saleiq.streamlit.app; availability and a live deployment have not yet been verified. No live URL is claimed until the deployed application is tested.
+Streamlit Community Cloud uses `requirements.txt` and `app.py`. The reported production URL is [saleiq.streamlit.app](https://saleiq.streamlit.app/). During the production acceptance check on 2026-12-18 UTC, the URL returned HTTP 404 and redirected to Streamlit's `errors/not_found`; the deployment is not yet verified as accessible. See [deployment notes](docs/DEPLOYMENT.md) for the result and pending checks.
 
 Private uploads, environment files, credentials, generated reports, caches and audit tooling are excluded from Git. Deployment needs GitHub and Streamlit account access.
 
