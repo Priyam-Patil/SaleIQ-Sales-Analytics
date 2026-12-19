@@ -1,10 +1,24 @@
 [server]
 maxUploadSize = 20
 
-[theme]
-base = "light"
+[theme.light]
 primaryColor = "#4f46e5"
 backgroundColor = "#f5f7fc"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#172033"
 font = "sans serif"
+chartCategoricalColors = ["#4338ca", "#0f766e", "#087f5b", "#a16207", "#be123c", "#1d4ed8", "#7c3aed", "#0e7490"]
+
+[theme.light.sidebar]
+backgroundColor = "#edf1fa"
+
+[theme.dark]
+primaryColor = "#9b91ff"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#131e30"
+textColor = "#e6ebf5"
+font = "sans serif"
+chartCategoricalColors = ["#b4abff", "#5eead4", "#6ee7b7", "#fcd34d", "#fda4af", "#93c5fd", "#d8b4fe", "#67e8f9"]
+
+[theme.dark.sidebar]
+backgroundColor = "#101a2b"

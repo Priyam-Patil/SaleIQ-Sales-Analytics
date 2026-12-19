@@ -20,7 +20,19 @@ The landing page now presents upload and optional sample actions, supported form
 
 ## Acceptance
 
-Production acceptance still requires browser verification. Check the deployed commit, custom CSV/XLSX/XLS uploads, optional sample, preprocessing, each analytical workspace, filters, insights, CSV/Excel/PDF downloads, dataset replacement, error handling, independent sessions, memory behavior, toolbar/footer, and Light/Dark layouts at desktop/mobile widths. These browser checks are not claimed as passed. Streamlit Cloud memory/concurrency behavior has not been measured in production.
+The production acceptance list is tracked below. Historical checks recorded in this section apply only to the builds and dates named there; they do not establish the state of a later deployment.
+
+## Theme and responsive acceptance update
+
+The native Streamlit theme menu is available because `.streamlit/config.toml` now defines both `[theme.light]` and `[theme.dark]` instead of pinning one theme. SaleIQ's custom design tokens follow the active theme immediately using the pinned Streamlit 1.68.0 app's dark-mode marker; changing theme does not trigger an app rerun or clear the current dataset. The palette uses the matching light and dark colors from the app config. The CSS no longer follows the operating-system preference independently, avoiding disagreement with the native selector.
+
+Isolated Playwright verification on 2026-12-19 confirmed actual Light/Dark menu selection and matching SaleIQ background/sidebar colors. On the landing page, document width matched the viewport at 320, 360, 390, 430, 768, and 1440 pixels in both themes; no horizontal page overflow or browser page errors were observed. These were local checks, not production browser results. The theme selector uses a Streamlit-generated class name and should be rechecked after Streamlit frontend upgrades.
+
+The local full regression suite passed 82 tests, including full sample performance coverage. `compileall`, `pip check`, and `git diff --check` passed. Two existing Pandas 4 warnings remain for `xlrd` parsing of legacy XLS workbooks.
+
+An isolated local browser loaded the explicitly generated 4-row synthetic CSV, displayed an ambiguous product-name warning, required user confirmation, completed preprocessing, and rendered the Sales and Revenue workspace with monetary totals withheld because financial semantics were not confirmed. The Report Center generated CSV, XLSX, and PDF downloads. CSV/XLSX structure and PDF signature were inspected; report output contained no raw customer IDs, and the platform metadata field now labels CSV and Excel exports as SaleIQ. XLSX included Report information, KPIs, Products, Regions, Monthly trend, Insights, and Limitations worksheets. This does not verify XLS or XLSX upload workflows, sample loading, filtered exports, or every workspace at all breakpoints.
+
+These changes have not yet been pushed or deployed. Live commit, production WebSocket/rendering, live file workflows, production themes/responsive layouts, toolbar/footer, and cloud memory/concurrency remain unverified until redeployment and a public browser session.
 
 ## Phase 9 verified preparation
 

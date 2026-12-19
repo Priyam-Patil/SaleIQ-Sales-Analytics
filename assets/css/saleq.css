@@ -15,26 +15,6 @@
   --sq-radius: 18px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sq-emerald: #69d5a8;
-    --sq-emerald-soft: #14392e;
-    --sq-amber: #ffd073;
-    --sq-amber-soft: #453414;
-    --sq-red: #ff9ca8;
-    --sq-red-soft: #49222a;
-  }
-}
-
-html[data-theme="dark"], body[data-theme="dark"] {
-  --sq-emerald: #69d5a8;
-  --sq-emerald-soft: #14392e;
-  --sq-amber: #ffd073;
-  --sq-amber-soft: #453414;
-  --sq-red: #ff9ca8;
-  --sq-red-soft: #49222a;
-}
-
 .stApp {
   background:
     radial-gradient(900px 360px at 8% -8%, color-mix(in srgb, var(--sq-indigo) 9%, transparent), transparent 70%),
@@ -216,10 +196,6 @@ h1, h2, h3 { text-wrap: balance; }
   --sq-teal: #087f86;
   --sq-emerald: #087f5b;
   --sq-radius: 16px;
-}
-html[data-theme="dark"], body[data-theme="dark"] {
-  --sq-teal: #65ced1;
-  --sq-emerald: #69d5a8;
 }
 .stApp { font-family: Inter, "Segoe UI", system-ui, sans-serif; }
 [data-testid="stAppViewContainer"] .main .block-container {

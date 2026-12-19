@@ -69,11 +69,13 @@ def test_export_roundtrip_and_spreadsheet_formula_safety(prepared):
     csv_bytes=to_csv(report)
     rows=list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8-sig"))))
     assert any(row["Value"]=="'=DANGEROUS" for row in rows)
+    assert any(row["Field"] == "Details" and row["Value"] == "SaleIQ — Sales Analytics" for row in rows)
     assert any(row["Value"]=="'=malicious" for row in rows)
     assert not any("secret-" in str(row) for row in rows)
     workbook=load_workbook(io.BytesIO(to_excel(report)),data_only=False)
     assert workbook.sheetnames==["Report information","Products","Limitations"]
     assert workbook["Report information"]["B2"].value=="'=DANGEROUS"
+    assert workbook["Report information"]["B4"].value=="SaleIQ — Sales Analytics"
     assert workbook["Products"]["A2"].value=="'=malicious"
     assert all(cell.data_type != "f" for sheet in workbook for row in sheet for cell in row)
     assert workbook["Products"].freeze_panes=="A2"

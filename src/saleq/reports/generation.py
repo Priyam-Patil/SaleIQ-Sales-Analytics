@@ -49,7 +49,10 @@ def spreadsheet_value(value: Any) -> Any:
 
 
 def report_tables(report: Report) -> dict[str, pd.DataFrame]:
-    tables = {"Report information": pd.DataFrame(report.metadata.items(), columns=["Item", "Details"])}
+    metadata = list(report.metadata.items())
+    if not any(key == "Platform" for key, _ in metadata):
+        metadata.append(("Platform", "SaleIQ — Sales Analytics"))
+    tables = {"Report information": pd.DataFrame(metadata, columns=["Item", "Details"])}
     tables.update(report.sections)
     return tables
 

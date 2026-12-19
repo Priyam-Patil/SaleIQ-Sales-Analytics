@@ -164,7 +164,7 @@ def test_design_system_has_light_dark_responsive_and_accessible_tokens() -> None
     from pathlib import Path
 
     css = (Path(__file__).resolve().parents[1] / "assets" / "css" / "saleq.css").read_text(encoding="utf-8")
-    assert "prefers-color-scheme: dark" in css
+    assert "prefers-color-scheme" not in css
     assert "max-width: 768px" in css
     assert "focus-visible" in css
     assert "--sq-indigo" in css and "--sq-emerald" in css
