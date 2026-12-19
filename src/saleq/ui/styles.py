@@ -67,12 +67,10 @@ def _active_dark_theme_css() -> str:
 def inject_styles() -> None:
     css = _CSS_PATH.read_text(encoding="utf-8")
     components.html((_CSS_PATH.parent.parent / "theme-switch.html").read_text(encoding="utf-8"), height=0)
-    try:
-        theme = st.context.theme.type
-    except (AttributeError, RuntimeError):
-        theme = "light"
+    # The server's theme snapshot can lag a browser toggle until the next rerun.
+    # Always supply a light baseline and let the live dark selector override it.
     st.markdown(
-        f"<style>{css}\n{theme_token_css(theme)}\n{_active_dark_theme_css()}</style>",
+        f"<style>{css}\n{theme_token_css('light')}\n{_active_dark_theme_css()}</style>",
         unsafe_allow_html=True,
     )
 

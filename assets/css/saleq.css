@@ -454,3 +454,25 @@ h1, h2, h3 { text-wrap: balance; }
 .sq-workflow-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.6rem; }
 @media(max-width:900px) { .sq-workflow-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:600px) { .sq-workflow-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+/* Keep workflow rows balanced and use the same accents on workspace controls. */
+@media(max-width:900px) {
+  .sq-workflow-grid { display:flex; flex-wrap:wrap; justify-content:center; }
+  .sq-workflow-step { flex:0 0 calc(33.333% - .4rem); }
+}
+@media(max-width:600px) { .sq-workflow-step { flex-basis:calc(50% - .3rem); } }
+[data-testid="stMainBlockContainer"] { padding-top:4.25rem; }
+.sq-feature h3 { padding:0 0 .25rem; }
+.sq-feature .sq-card-action { font-size:.875rem; }
+[data-testid="stSidebar"] [role="radiogroup"] label { border-radius:10px; padding:.38rem .55rem; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:var(--sq-indigo-soft); }
+[data-testid="stSidebar"] [role="radiogroup"] label p { font-size:.94rem; line-height:1.4; }
+[data-testid="stMainBlockContainer"] :is([data-testid="stPlotlyChart"],[data-testid="stDataFrame"],[data-testid="stMetric"]) {
+  border-radius:14px; box-shadow:0 4px 14px color-mix(in srgb,var(--sq-ink) 5%,transparent);
+}
+[role="tab"][aria-selected="true"] p { color:var(--sq-indigo); font-weight:650; }
+[data-baseweb="input"]:focus-within,[data-baseweb="select"]:focus-within { box-shadow:0 0 0 2px var(--sq-indigo); border-radius:10px; }
+@media(prefers-reduced-motion:no-preference) {
+  #saleiq-theme-switch,[role="radiogroup"] label,[data-baseweb="input"],[data-baseweb="select"] {
+    transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s;
+  }
+}
