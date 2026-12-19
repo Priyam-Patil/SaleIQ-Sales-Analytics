@@ -1,6 +1,9 @@
 [server]
 maxUploadSize = 20
 
+[theme]
+base = "light"
+
 [theme.light]
 primaryColor = "#4f46e5"
 backgroundColor = "#f5f7fc"

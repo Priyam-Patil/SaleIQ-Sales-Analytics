@@ -11,7 +11,7 @@ def test_light_and_dark_custom_themes_remain_switchable():
     config = tomllib.loads((project / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
     themes = config["theme"]
 
-    assert "base" not in themes
+    assert themes["base"] == "light"
     assert themes["light"]["primaryColor"] == "#4f46e5"
     assert themes["dark"]["primaryColor"] == "#9b91ff"
     assert themes["light"]["chartCategoricalColors"]

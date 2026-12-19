@@ -1,0 +1,10 @@
+<script>
+const doc=window.parent.document;
+async function selectTheme(mode){doc.querySelector('[data-testid="stMainMenuButton"]').click();for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,50));const choice=doc.querySelector(`[data-testid="stMainMenuItem-theme-${mode}"]`);if(choice){choice.click();await new Promise(r=>setTimeout(r,80));const menu=doc.querySelector('[data-testid="stMainMenuButton"]');if(menu?.getAttribute("aria-expanded")==="true")menu.click();return;}}}
+const timer=setInterval(()=>{
+ const toolbar=doc.querySelector('[data-testid="stToolbar"]');if(!toolbar)return;clearInterval(timer);
+ let btn=doc.getElementById('saleiq-theme-switch');if(!btn){btn=doc.createElement('button');btn.id='saleiq-theme-switch';btn.textContent='☀ / ☾';btn.setAttribute('aria-label','Switch Light or Dark theme');btn.title='Switch Light or Dark theme';toolbar.prepend(btn);}
+ btn.onclick=()=>selectTheme(window.parent.getComputedStyle(doc.documentElement).getPropertyValue('--sq-canvas').trim()==='#0b1220'?'Light':'Dark');
+ if(!window.parent.sessionStorage.getItem('saleiq-theme-initialized')){window.parent.sessionStorage.setItem('saleiq-theme-initialized','1');selectTheme('Light');}
+},100);
+</script>

@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 
 _CSS_PATH = Path(__file__).resolve().parents[3] / "assets" / "css" / "saleq.css"
@@ -65,6 +66,7 @@ def _active_dark_theme_css() -> str:
 
 def inject_styles() -> None:
     css = _CSS_PATH.read_text(encoding="utf-8")
+    components.html((_CSS_PATH.parent.parent / "theme-switch.html").read_text(encoding="utf-8"), height=0)
     try:
         theme = st.context.theme.type
     except (AttributeError, RuntimeError):

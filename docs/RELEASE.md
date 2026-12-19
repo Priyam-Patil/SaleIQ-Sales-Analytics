@@ -23,3 +23,5 @@ For Streamlit Community Cloud after publishing approval, use app.py as the main 
 ## Final local verification
 
 75 tests passed, with two existing XLS engine deprecation warnings, in 215.03 seconds. All performance tests were included. Final preprocessing benchmark: 4.53 seconds load, 14.03 seconds preparation, 20.56 seconds total and 555.0 MiB peak RSS. The EDA-inclusive test measured 22.25 seconds total. Compilation and pip check passed. Fresh root and health endpoint requests returned HTTP 200, with health body ok. The advisory scan checked 121 third-party distributions with no known advisories. No commit, push or deployment was made.
+
+UI refinement: new browser sessions start in Light mode. The sun/moon header shortcut uses the existing Streamlit native theme menu, keeping charts and widgets on the same theme during navigation. Feature cards are keyboard-accessible navigation buttons in a responsive three/two/one-column grid. The theme bridge uses the pinned Streamlit header selectors and must be browser-checked when upgrading Streamlit. No uploaded data enters the static bridge script.

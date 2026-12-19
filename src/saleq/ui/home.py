@@ -46,25 +46,16 @@ def open_feature(page: str) -> None:
 
 
 def _feature_cards(*, linked: bool) -> None:
-    for start in range(0, len(FEATURES), 2):
-        columns = st.columns(2, gap="medium")
-        for column, (page, description) in zip(columns, FEATURES[start : start + 2]):
-            with column:
-                workspace_label = '<span class="sq-feature-label">WORKSPACE</span>' if linked else ""
+    with st.container(key="saleiq_feature_grid"):
+        for index, (page, description) in enumerate(FEATURES):
+            with st.container(key=f"saleiq_card_{index}"):
                 st.markdown(
-                    f'<div class="sq-feature">'
-                    f"{workspace_label}"
-                    f'<h3>{page}</h3><p>{description}</p></div>',
+                    f'<div class="sq-feature"><h3>{page}</h3><p>{description}</p>'
+                    '<span class="sq-card-action">Open workspace →</span></div>',
                     unsafe_allow_html=True,
                 )
-                if linked:
-                    st.button(
-                        f"Open {page}",
-                        key=f"saleiq_feature_{start}_{page}",
-                        on_click=open_feature,
-                        args=(page,),
-                        width="stretch",
-                    )
+                st.button(f"Open {page}", key=f"saleiq_feature_{index}",
+                          on_click=open_feature, args=(page,), width="stretch")
 
 
 def landing() -> None:
@@ -93,9 +84,9 @@ def landing() -> None:
 
         st.markdown('<div class="sq-section-title">From raw file to useful decisions</div>', unsafe_allow_html=True)
         steps = (("01", "Upload"), ("02", "Prepare"), ("03", "Analyze"), ("04", "Discover"), ("05", "Export"))
-        for column, (number, label) in zip(st.columns(5, gap="small"), steps):
-            with column:
-                st.markdown(f'<div class="sq-workflow-step"><span>{number}</span><strong>{label}</strong></div>', unsafe_allow_html=True)
+        st.markdown('<div class="sq-workflow-grid">' + ''.join(
+            f'<div class="sq-workflow-step"><span>{number}</span><strong>{label}</strong></div>'
+            for number, label in steps) + '</div>', unsafe_allow_html=True)
 
         st.markdown('<div class="sq-section-title">A complete sales analytics toolkit</div>', unsafe_allow_html=True)
         st.markdown(
