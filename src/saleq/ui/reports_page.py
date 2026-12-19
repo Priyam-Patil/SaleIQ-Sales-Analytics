@@ -80,6 +80,14 @@ def _metadata(result, data, bounds):
         filters.append("Cost and profit confirmed as line totals")
     elif any(st.session_state.get("saleq_confirmed_mapping", {}).get(field) for field in ("cost", "profit", "gross_profit", "net_profit")):
         filters.append("Cost and profit line-total confirmation not enabled")
+    currency = "Unspecified"
+    if "currency" in data:
+        labels = data["currency"].astype("string").str.strip()
+        known = labels.dropna()
+        if labels.notna().all() and known.ne("").all() and known.nunique() == 1:
+            currency = str(known.iloc[0])
+        else:
+            currency = "Mixed or missing; combined financial totals withheld"
     return {
         "Dataset": dataset.filename,
         "Source": dataset.source,
@@ -88,6 +96,7 @@ def _metadata(result, data, bounds):
         "Original rows": f"{result.comparison.original_rows:,}",
         "Prepared rows": f"{result.comparison.processed_rows:,}",
         "Selected records": f"{len(data):,}",
+        "Currency": currency,
         "Active filters": "; ".join(filters) if filters else "None",
         "Prepared source quality score": f"{result.comparison.quality_after:.1f}/100 (before analytical filters)",
         "Financial basis": result.settings.revenue_basis.replace("_", " "),
