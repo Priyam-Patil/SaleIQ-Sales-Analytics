@@ -14,19 +14,19 @@ FIELD_ALIASES: dict[str, tuple[str, ...]] = {
     "transaction_id": ("transaction id", "transaction number", "transaction no", "transaction #", "txn id"),
     "order_date": ("order date", "invoice date", "purchase date", "sale date", "transaction date", "date ordered", "order timestamp", "date"),
     "shipping_date": ("ship date", "shipping date", "shipped date", "delivery date", "dispatch date"),
-    "product_id": ("product id", "product code", "sku", "stock code", "item id", "item code"),
+    "product_id": ("product id", "prod id", "product code", "sku", "stock code", "item id", "item code"),
     "product_name": ("product name", "product", "description", "item name", "item description"),
     "category": ("category", "product category", "product type"),
     "subcategory": ("subcategory", "sub category", "product subcategory"),
     "quantity": ("quantity", "qty", "units sold", "units", "item quantity"),
     "unit_price": ("unit price", "price per unit", "selling price", "item price"),
-    "revenue": ("revenue", "sales amount", "total sales", "line total", "extended price", "gross sales", "amount"),
+    "revenue": ("revenue", "sales", "sales amount", "total sales", "line total", "extended price", "gross sales", "amount"),
     "discount": ("discount", "discount amount", "discount percent", "discount percentage", "discount rate"),
     "cost": ("cost", "total cost", "cost amount", "unit cost"),
     "profit": ("profit", "profit amount"),
     "gross_profit": ("gross profit",),
     "net_profit": ("net profit",),
-    "customer_id": ("customer id", "customer number", "client id", "buyer id", "customer #"),
+    "customer_id": ("customer id", "user id", "customer number", "client id", "buyer id", "customer #"),
     "customer_segment": ("customer segment", "segment", "customer group", "buyer segment"),
     "country": ("country", "customer country", "ship country", "billing country"),
     "state": ("state", "province", "region state", "customer state"),
@@ -120,23 +120,29 @@ def _pattern_ratio(series: pd.Series, pattern: re.Pattern[str]) -> float:
     return float(values.map(lambda item: bool(pattern.fullmatch(item.strip()))).mean())
 
 
-def _name_match(normalized_column: str, field: str) -> tuple[float, str] | None:
+def _name_match(column: str, field: str) -> tuple[float, str] | None:
     aliases = FIELD_ALIASES[field]
+    normalized_column = normalize_name(column)
     exact = [alias for alias in aliases if normalized_column == normalize_name(alias)]
     if exact:
         return 0.88, f"Column name exactly matches alias “{exact[0]}”."
-    contained = [
-        alias
-        for alias in aliases
-        if len(normalize_name(alias)) >= 7 and normalize_name(alias) in normalized_column
-    ]
+    # Match whole words in longer labels. A substring match incorrectly treated
+    # "Customer Notes" as "Customer No" and "Product Category" as "Product".
+    words = re.findall(r"[a-z0-9]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", column).casefold())
+    contained = []
+    for alias in aliases:
+        alias_words = re.findall(r"[a-z0-9]+", alias.casefold())
+        if len(normalize_name(alias)) < 7 or len(alias_words) < 2 or len(alias_words) > len(words):
+            continue
+        if any(words[i : i + len(alias_words)] == alias_words for i in range(len(words) - len(alias_words) + 1)):
+            contained.append(alias)
     if contained:
         return 0.76, f"Column name contains alias “{contained[0]}”."
     return None
 
 
 def _candidate_score(field: str, column: str, series: pd.Series) -> tuple[float, str] | None:
-    name_match = _name_match(normalize_name(column), field)
+    name_match = _name_match(column, field)
     if name_match is None:
         return None
     score, evidence = name_match
@@ -189,15 +195,32 @@ def detect_schema(frame: pd.DataFrame) -> list[MappingSuggestion]:
                 candidates[field].append((score, column, evidence))
                 by_column[column].append((score, field))
 
+    # A physical column can represent only one business meaning. Resolve strong
+    # exact names first, then assign weaker supported names to remaining fields.
+    assignments: dict[str, tuple[float, str, str]] = {}
+    used: set[str] = set()
+    choices = sorted(
+        ((score, normalize_name(column) in {normalize_name(a) for a in FIELD_ALIASES[field]},
+          field, column, evidence)
+         for field, items in candidates.items() for score, column, evidence in items
+         if score >= 0.70),
+        key=lambda item: (item[1], item[0], -list(FIELD_ALIASES).index(item[2])),
+        reverse=True,
+    )
+    for score, _exact, field, column, evidence in choices:
+        if field not in assignments and column not in used:
+            assignments[field] = (score, column, evidence)
+            used.add(column)
+
     suggestions: list[MappingSuggestion] = []
     for field in FIELD_ALIASES:
         ranked = sorted(candidates[field], reverse=True)
-        if not ranked or ranked[0][0] < 0.70:
+        if field not in assignments:
             suggestions.append(MappingSuggestion(field, FIELD_LABELS[field], None, 0.0, "No sufficiently supported column-name match."))
             continue
-        best_score, best_column, evidence = ranked[0]
-        near_columns = [item for item in ranked[1:] if best_score - item[0] < 0.08]
-        competitors = [item for item in by_column[best_column] if item[1] != field and best_score - item[0] < 0.08]
+        best_score, best_column, evidence = assignments[field]
+        near_columns = [item for item in ranked if item[1] != best_column and abs(best_score - item[0]) < 0.08]
+        competitors = [item for item in by_column[best_column] if item[1] != field and abs(best_score - item[0]) < 0.08]
         generic_label = normalize_name(best_column) in _GENERIC_LABELS
         ambiguous = bool(near_columns or competitors or best_score < 0.78 or generic_label)
         if near_columns:
