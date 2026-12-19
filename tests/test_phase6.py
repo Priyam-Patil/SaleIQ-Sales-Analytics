@@ -87,6 +87,7 @@ def test_saleiq_monogram_footer_and_favicon_are_consistent():
     rendered = "\n".join(element.value for element in app.markdown)
     assert "SIQ" in rendered
     assert "SaleIQ — Sales Analytics" in rendered
+    assert rendered.count("SaleIQ — Sales Analytics") == 1
     assert "SaleQ" not in rendered
     assert (project / "assets/images/saleiq-mark.png").is_file()
     styles = (project / "assets/css/saleq.css").read_text(encoding="utf-8")
@@ -95,6 +96,20 @@ def test_saleiq_monogram_footer_and_favicon_are_consistent():
     assert '[data-testid="stBaseButton-header"][aria-label="edit"]' in styles
     assert '[data-testid="stBaseButton-header"][aria-label="source"]' in styles
     assert "[data-testid=\"stMainMenuButton\"]" not in styles
+    assert '[data-testid="stMainBlockContainer"]' in styles
+    assert "min-height: 100dvh" in styles
+    assert ":has(.sq-footer)" in styles
+    assert "margin-top: auto" in styles
+    assert ".sq-feature h3" in styles
+    assert "font-size: clamp(1.18rem, 1.55vw, 1.35rem)" in styles
+    assert ".st-key-saleiq_landing_page .sq-landing" in styles
+    assert "stHeaderActionElements" in styles
+
+
+def test_business_page_does_not_stop_before_shared_footer_renders():
+    from saleq.ui import business_page
+
+    assert "st.stop(" not in open(business_page.__file__, encoding="utf-8").read()
 
 
 def test_all_empty_state_workspace_routes_render():

@@ -301,3 +301,130 @@ h1, h2, h3 { text-wrap: balance; }
   .sq-feature { min-height: auto; }
   [data-testid="stMetric"] { min-height: 5.3rem; padding: .65rem .75rem; }
 }
+
+/* Sticky footer stays in the main content flow, centered independently of the sidebar. */
+[data-testid="stMainBlockContainer"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: 1.5rem !important;
+}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+  flex: 1 0 auto;
+}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has(.sq-footer) {
+  margin-top: auto;
+}
+.sq-footer {
+  width: 100%;
+  margin: 0 auto;
+  padding: .65rem .5rem .15rem;
+  border: 0;
+  text-align: center;
+  color: var(--sq-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+
+/* Shared type scale: readable at a glance without oversized content. */
+[data-testid="stMainBlockContainer"] h1 { font-size: clamp(1.85rem, 2.7vw, 2rem); line-height: 1.2; }
+[data-testid="stMainBlockContainer"] h2 { font-size: clamp(1.45rem, 2.3vw, 1.75rem); line-height: 1.3; }
+[data-testid="stMainBlockContainer"] h3 { font-size: clamp(1.18rem, 1.8vw, 1.38rem); line-height: 1.35; }
+[data-testid="stMainBlockContainer"] p { font-size: .97rem; line-height: 1.55; }
+[data-testid="stCaptionContainer"] { font-size: .875rem; line-height: 1.5; }
+[data-testid="stMetricLabel"] { font-size: .9rem; }
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button { font-size: .96rem; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { font-size: .95rem; }
+[data-testid="stHeaderActionElements"] { display: none !important; }
+
+/* Center the public landing experience while preserving left-aligned analysis pages. */
+.st-key-saleiq_landing_page > [data-testid="stVerticalBlock"] { gap: .8rem; }
+.st-key-saleiq_landing_page .sq-landing {
+  max-width: 1080px;
+  margin: .15rem auto .35rem;
+  padding: clamp(1.65rem, 4vw, 3rem) clamp(1.1rem, 4vw, 3rem);
+  text-align: center;
+}
+.st-key-saleiq_landing_page .sq-landing h1 {
+  max-width: 16ch;
+  margin: .7rem auto .85rem;
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+.st-key-saleiq_landing_page .sq-landing p {
+  max-width: 47rem;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.62;
+}
+.st-key-saleiq_landing_page .sq-kicker { font-size: .82rem; letter-spacing: .12em; }
+.st-key-saleiq_landing_actions { max-width: 640px; margin: .65rem auto .1rem; }
+.st-key-saleiq_landing_actions [data-testid="stButton"] button {
+  min-height: 3rem;
+  padding: .65rem 1rem;
+  font-size: 1rem;
+}
+.sq-landing-formats, .sq-landing-privacy, .sq-landing-intro {
+  margin: .05rem auto .15rem;
+  text-align: center;
+  color: var(--sq-muted);
+  font-size: .875rem !important;
+  line-height: 1.5;
+}
+.sq-landing-formats { color: var(--sq-ink); font-weight: 600; }
+.sq-landing-privacy { margin-bottom: .45rem; }
+.st-key-saleiq_landing_page .sq-section-title {
+  margin: .7rem 0 .25rem;
+  text-align: center;
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+}
+.st-key-saleiq_landing_page .sq-workflow-step { justify-content: center; }
+.st-key-saleiq_landing_page .sq-privacy-note {
+  max-width: 880px;
+  margin: .65rem auto .3rem;
+  text-align: left;
+}
+.st-key-saleiq_landing_guide_action {
+  display: flex;
+  justify-content: center;
+  margin: .25rem auto .1rem;
+}
+.st-key-saleiq_landing_guide_action [data-testid="stButton"] { width: min(100%, 300px); }
+.st-key-saleiq_feature_guide h1,
+.st-key-saleiq_feature_guide > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has([data-testid="stCaptionContainer"]) {
+  text-align: center;
+}
+
+/* Feature directory cards: compact spacing, clear hierarchy, accessible click targets. */
+.sq-feature {
+  min-height: 8.35rem;
+  padding: .95rem 1rem;
+  margin-bottom: .4rem;
+  border-radius: 15px;
+}
+.sq-feature-label { font-size: .72rem; font-weight: 650; letter-spacing: .09em; }
+.sq-feature h3 {
+  margin: .22rem 0 .32rem;
+  color: var(--sq-ink);
+  font-size: clamp(1.18rem, 1.55vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.32;
+}
+.sq-feature p { color: var(--sq-muted); font-size: .97rem; line-height: 1.5; }
+.st-key-saleiq_feature_guide [data-testid="stButton"] button { min-height: 2.9rem; }
+
+@media (max-width: 720px) {
+  [data-testid="stMainBlockContainer"] { min-height: 100dvh; }
+  .st-key-saleiq_landing_page > [data-testid="stVerticalBlock"] { gap: .55rem; }
+  .st-key-saleiq_landing_page .sq-landing { padding: 1.45rem 1rem; border-radius: 19px; }
+  .st-key-saleiq_landing_page .sq-landing h1 { font-size: clamp(1.8rem, 8vw, 2.125rem); }
+  .st-key-saleiq_landing_page .sq-landing p { font-size: 1rem; }
+  .st-key-saleiq_landing_actions { width: 100%; max-width: 560px; }
+  .st-key-saleiq_landing_actions [data-testid="stHorizontalBlock"] { gap: .55rem; }
+  .sq-feature { min-height: 0; padding: .9rem .95rem; margin-bottom: .25rem; }
+  .sq-feature h3 { font-size: 1.2rem; }
+  .sq-feature p { font-size: .95rem; }
+  .sq-footer { padding-bottom: .2rem; font-size: .8rem; }
+}

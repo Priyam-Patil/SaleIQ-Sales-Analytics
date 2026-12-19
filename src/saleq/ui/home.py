@@ -50,8 +50,10 @@ def _feature_cards(*, linked: bool) -> None:
         columns = st.columns(2, gap="medium")
         for column, (page, description) in zip(columns, FEATURES[start : start + 2]):
             with column:
+                workspace_label = '<span class="sq-feature-label">WORKSPACE</span>' if linked else ""
                 st.markdown(
-                    f'<div class="sq-feature"><span class="sq-feature-label">WORKSPACE</span>'
+                    f'<div class="sq-feature">'
+                    f"{workspace_label}"
                     f'<h3>{page}</h3><p>{description}</p></div>',
                     unsafe_allow_html=True,
                 )
@@ -66,52 +68,60 @@ def _feature_cards(*, linked: bool) -> None:
 
 
 def landing() -> None:
-    st.markdown(
-        """
-        <section class="sq-landing" aria-labelledby="saleiq-hero-title">
-          <div class="sq-kicker">SALEIQ · SALES ANALYTICS</div>
-          <h1 id="saleiq-hero-title">Understand sales.<br><span>Drive growth.</span></h1>
-          <p>Bring your sales data into a clear, flexible workspace. Prepare it transparently, explore what it supports, and share evidence-based findings.</p>
-        </section>
-        """,
-        unsafe_allow_html=True,
-    )
-    primary, secondary = st.columns([1, 1], gap="small")
-    with primary:
-        st.button("Upload Dataset", type="primary", on_click=open_workspace, width="stretch")
-    with secondary:
-        st.button("Explore Sample Dataset", on_click=explore_sample, width="stretch")
-    st.caption("CSV · XLSX · XLS · up to 20 MB · uploads are kept in your current session and are not saved to project storage")
-
-    st.markdown('<div class="sq-section-title">From raw file to useful decisions</div>', unsafe_allow_html=True)
-    steps = (("01", "Upload"), ("02", "Prepare"), ("03", "Analyze"), ("04", "Discover"), ("05", "Export"))
-    for column, (number, label) in zip(st.columns(5, gap="small"), steps):
-        with column:
-            st.markdown(f'<div class="sq-workflow-step"><span>{number}</span><strong>{label}</strong></div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="sq-section-title">A complete sales analytics toolkit</div>', unsafe_allow_html=True)
-    st.caption("Analysis is enabled only when the active prepared dataset contains the fields and business meaning it needs.")
-    _feature_cards(linked=False)
-    left, right = st.columns([1.1, 1], gap="large")
-    with left:
+    with st.container(key="saleiq_landing_page"):
         st.markdown(
-            '<div class="sq-privacy-note"><strong>Your data stays session-scoped.</strong>'
-            '<p>SaleIQ does not persist private uploads. Confirmed mappings and explicit preprocessing choices control the analysis; unsupported facts are never filled in.</p></div>',
+            """
+            <section class="sq-landing" aria-labelledby="saleiq-hero-title">
+              <div class="sq-kicker">SALEIQ · SALES ANALYTICS</div>
+              <h1 id="saleiq-hero-title">Understand sales.<br><span>Drive growth.</span></h1>
+              <p>Bring your sales data into a clear, flexible workspace. Prepare it transparently, explore what it supports, and share evidence-based findings.</p>
+            </section>
+            """,
             unsafe_allow_html=True,
         )
-    with right:
-        st.button("Explore All Features", on_click=open_feature, args=("Feature Guide",), width="stretch")
+        with st.container(key="saleiq_landing_actions"):
+            primary, secondary = st.columns([1, 1], gap="small")
+            with primary:
+                st.button("Upload Dataset", type="primary", on_click=open_workspace, width="stretch")
+            with secondary:
+                st.button("Explore Sample Dataset", on_click=explore_sample, width="stretch")
+        st.markdown(
+            '<p class="sq-landing-formats">CSV · XLSX · XLS · up to 20 MB</p>'
+            '<p class="sq-landing-privacy">Uploads stay in your current session and are not saved to project storage.</p>',
+            unsafe_allow_html=True,
+        )
+
+        st.markdown('<div class="sq-section-title">From raw file to useful decisions</div>', unsafe_allow_html=True)
+        steps = (("01", "Upload"), ("02", "Prepare"), ("03", "Analyze"), ("04", "Discover"), ("05", "Export"))
+        for column, (number, label) in zip(st.columns(5, gap="small"), steps):
+            with column:
+                st.markdown(f'<div class="sq-workflow-step"><span>{number}</span><strong>{label}</strong></div>', unsafe_allow_html=True)
+
+        st.markdown('<div class="sq-section-title">A complete sales analytics toolkit</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<p class="sq-landing-intro">Analysis is enabled when the active prepared dataset contains the fields and business meaning it needs.</p>',
+            unsafe_allow_html=True,
+        )
+        _feature_cards(linked=False)
+        st.markdown(
+            '<div class="sq-privacy-note"><strong>Your data stays session-scoped.</strong>'
+            '<p>Confirmed mappings and explicit preprocessing choices control the analysis; unsupported facts are never filled in.</p></div>',
+            unsafe_allow_html=True,
+        )
+        with st.container(key="saleiq_landing_guide_action"):
+            st.button("Explore All Features", on_click=open_feature, args=("Feature Guide",), width="content")
 
 
 def render_feature_guide() -> None:
-    st.markdown('<div class="sq-kicker">WORKSPACE DIRECTORY</div>', unsafe_allow_html=True)
-    st.title("Explore all features")
-    st.caption("Choose a workspace. Analytical pages use the active prepared dataset and explain when required fields are unavailable.")
-    if session_dataset(st.session_state) is None:
-        st.info("Start by uploading a dataset. The optional UCI sample loads only when you choose Explore Sample Dataset.")
-        st.button("Upload Dataset", type="primary", on_click=open_workspace, width="stretch")
-        st.button("Explore Sample Dataset", on_click=explore_sample, width="stretch")
-    _feature_cards(linked=True)
+    with st.container(key="saleiq_feature_guide"):
+        st.markdown('<div class="sq-kicker">WORKSPACE DIRECTORY</div>', unsafe_allow_html=True)
+        st.title("Explore all features")
+        st.caption("Choose a workspace. Analytical pages use the active prepared dataset and explain when required fields are unavailable.")
+        if session_dataset(st.session_state) is None:
+            st.info("Start by uploading a dataset. The optional UCI sample loads only when you choose Explore Sample Dataset.")
+            st.button("Upload Dataset", type="primary", on_click=open_workspace, width="stretch")
+            st.button("Explore Sample Dataset", on_click=explore_sample, width="stretch")
+        _feature_cards(linked=True)
 
 
 def dashboard() -> None:

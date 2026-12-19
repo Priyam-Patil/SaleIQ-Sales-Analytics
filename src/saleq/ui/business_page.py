@@ -98,7 +98,8 @@ def context(result,cache):
                 saved["dates"]=dates
                 if len(dates)!=2:
                     st.info("Choose an end date to apply this range.")
-                    st.stop()
+                    empty = base.iloc[:0]
+                    return base, empty, None, cache.setdefault("business_tables", {})
                 bounds=dates
         confirmed=True
         if any(c in base for c in ("cost","profit","gross_profit","net_profit")):
