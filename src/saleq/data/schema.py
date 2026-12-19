@@ -96,7 +96,7 @@ def _numeric_ratio(series: pd.Series) -> float:
     values = series.dropna().astype(str).head(250)
     if values.empty:
         return 0.0
-    cleaned = values.str.replace(r"[$£€,%\s]", "", regex=True).str.replace(",", "", regex=False)
+    cleaned = values.str.replace(r"[$£€¥₹,%\s]", "", regex=True).str.replace(",", "", regex=False)
     return float(pd.to_numeric(cleaned, errors="coerce").notna().mean())
 
 
@@ -167,7 +167,7 @@ def _candidate_score(field: str, column: str, series: pd.Series) -> tuple[float,
             evidence += f" Numeric evidence is weak ({ratio:.0%}); review required."
     elif field == "currency":
         ratio = max(
-            _pattern_ratio(series, re.compile(r"(?i)([A-Z]{3}|[$£€¥])")),
+            _pattern_ratio(series, re.compile(r"(?i)([A-Z]{3}|[$£€¥₹])")),
             _pattern_ratio(series, re.compile(r"(?i)(USD|EUR|GBP|CAD|AUD|JPY|INR|CNY)")),
         )
         if ratio >= 0.7:

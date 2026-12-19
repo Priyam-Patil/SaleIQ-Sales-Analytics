@@ -56,7 +56,7 @@ def test_invalid_file_inputs_raise_actionable_error(payload: bytes, filename: st
 
 
 def test_custom_upload_limit_is_enforced() -> None:
-    with pytest.raises(DatasetLoadError, match="20 MB"):
+    with pytest.raises(DatasetLoadError, match="40 MB"):
         inspect_dataset(b"a" * (MAX_UPLOAD_BYTES + 1), "large.csv")
 
 

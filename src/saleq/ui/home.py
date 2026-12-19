@@ -77,7 +77,7 @@ def landing() -> None:
             with secondary:
                 st.button("Explore Sample Dataset", on_click=explore_sample, width="stretch")
         st.markdown(
-            '<p class="sq-landing-formats">CSV · XLSX · XLS · up to 20 MB</p>'
+            '<p class="sq-landing-formats">CSV · XLSX · XLS · up to 40 MB</p>'
             '<p class="sq-landing-privacy">Uploads stay in your current session and are not saved to project storage.</p>',
             unsafe_allow_html=True,
         )

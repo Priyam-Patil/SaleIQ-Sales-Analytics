@@ -60,3 +60,10 @@ def test_online_retail_and_sparse_custom_shape() -> None:
     assert "revenue" not in result and "profit" not in result
     sparse = mapped(pd.DataFrame({"SKU": ["A"], "Price": [3], "Customer Notes": ["ok"]}))
     assert sparse == {"product_id": "SKU"}
+
+
+def test_indian_currency_values_support_amount_mapping() -> None:
+    frame = pd.DataFrame({"Amount": ["₹1,200", "₹2,400"], "Currency": ["INR", "INR"]})
+    result = mapped(frame)
+    assert result["revenue"] == "Amount"
+    assert result["currency"] == "Currency"

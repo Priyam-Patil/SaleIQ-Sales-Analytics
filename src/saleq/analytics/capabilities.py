@@ -42,7 +42,7 @@ def _actual_columns(frame: pd.DataFrame, mapping: Mapping[str, str | None]) -> d
         if series.empty:
             continue
         if field in typed_numeric:
-            values = series.astype("string").str.replace(r"[$£€,%\s]", "", regex=True).str.replace(",", "", regex=False)
+            values = series.astype("string").str.replace(r"[$£€¥₹,%\s]", "", regex=True).str.replace(",", "", regex=False)
             evidence = pd.to_numeric(values, errors="coerce").notna().mean()
             if evidence < 0.8:
                 continue

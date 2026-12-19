@@ -321,7 +321,7 @@ def render_dataset_workspace() -> None:
 
     with st.container(border=True):
         st.subheader("Add a dataset")
-        uploaded = st.file_uploader("Upload Dataset", type=[suffix.lstrip(".") for suffix in SUPPORTED_UPLOAD_SUFFIXES], accept_multiple_files=False, help="CSV, XLSX, or XLS · maximum 20 MB")
+        uploaded = st.file_uploader("Upload Dataset", type=[suffix.lstrip(".") for suffix in SUPPORTED_UPLOAD_SUFFIXES], accept_multiple_files=False, help=f"CSV, XLSX, or XLS · maximum {MAX_UPLOAD_BYTES // (1024 * 1024)} MB")
         left, right = st.columns([1, 2])
         with left:
             st.button("Explore Sample Dataset", on_click=_load_sample, width="stretch")
