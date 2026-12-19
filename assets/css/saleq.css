@@ -310,14 +310,12 @@ html[data-theme="dark"], body[data-theme="dark"] {
   border: 0; margin: 1.75rem auto 0; padding: .4rem .5rem 1rem;
   text-align: center; color: var(--sq-muted); font-size: .78rem; letter-spacing: .015em;
 }
-/* Hide only promotional toolbar actions; leave Streamlit settings and app management available. */
-[data-testid="stToolbarActions"] button[aria-label*="share" i],
-[data-testid="stToolbarActions"] button[title*="share" i],
-[data-testid="stToolbarActions"] button[aria-label*="star" i],
-[data-testid="stToolbarActions"] button[title*="star" i],
-[data-testid="stToolbarActions"] button[aria-label*="edit" i],
-[data-testid="stToolbarActions"] button[title*="edit" i],
-[data-testid="stToolbarActions"] a[href*="github.com" i] { display: none !important; }
+/* Streamlit Cloud renders these header actions outside stToolbarActions. Hide only
+   Share, favorite, edit, and source shortcuts; retain the settings/menu control. */
+[data-testid="stBaseButton-header"]:has([data-testid="stToolbarActionButtonLabel"]),
+[data-testid="stBaseButton-header"][aria-label="favorite"],
+[data-testid="stBaseButton-header"][aria-label="edit"],
+[data-testid="stBaseButton-header"][aria-label="source"] { display: none !important; }
 @media (max-width: 720px) {
   [data-testid="stAppViewContainer"] .main .block-container { padding: 1rem .85rem 1.5rem; }
   [data-testid="stHorizontalBlock"] { flex-wrap: wrap; gap: .55rem; }

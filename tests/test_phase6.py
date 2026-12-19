@@ -89,6 +89,12 @@ def test_saleiq_monogram_footer_and_favicon_are_consistent():
     assert "SaleIQ — Sales Analytics" in rendered
     assert "SaleQ" not in rendered
     assert (project / "assets/images/saleiq-mark.png").is_file()
+    styles = (project / "assets/css/saleq.css").read_text(encoding="utf-8")
+    assert '[data-testid="stBaseButton-header"]:has([data-testid="stToolbarActionButtonLabel"])' in styles
+    assert '[data-testid="stBaseButton-header"][aria-label="favorite"]' in styles
+    assert '[data-testid="stBaseButton-header"][aria-label="edit"]' in styles
+    assert '[data-testid="stBaseButton-header"][aria-label="source"]' in styles
+    assert "[data-testid=\"stMainMenuButton\"]" not in styles
 
 
 def test_all_empty_state_workspace_routes_render():
